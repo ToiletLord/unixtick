@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="UnixTick Meridian visual exploration for a Unix timestamp converter.">
+  <link rel="canonical" href="https://unixtick.com/">
+  <meta property="og:site_name" content="UnixTick">
+  <meta property="og:title" content="Unix Timestamp Converter | UnixTick">
+  <meta property="og:url" content="https://unixtick.com/">
+  <title>UnixTick — Meridian Visual Exploration</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="UnixTick home">
+        <span class="dial-mark" aria-hidden="true"><i></i><b>UT</b></span>
+        <span class="brand-name">UnixTick<br><small>Time tools</small></span>
+      </a>
+      <nav aria-label="Page sections">
+        <a href="#converter">Converter</a>
+        <a href="#reference">Reference</a>
+        <a href="#about">About</a>
+      </nav>
+      <span class="edition">UTC / 001</span>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="shell hero">
+      <div class="hero-index" aria-hidden="true">00:00:00</div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> Precise time utilities</p>
+        <h1>Unix Timestamp<br><em>Converter</em><i>.</i></h1>
+        <p>Convert Unix timestamps and dates across time zones — instantly, accurately, and entirely in your browser.</p>
+      </div>
+      <div class="privacy-stamp"><span aria-hidden="true">✓</span><div><strong>Local by default</strong><small>Your values never leave this page.</small></div></div>
+    </section>
+
+    <section class="shell tool-stage" id="converter" aria-label="Timestamp converter exploration">
+      <article class="converter-card">
+        <div class="card-rail"><span>01</span><small>Convert</small><i></i></div>
+        <div class="converter-body">
+          <div class="mode-tabs" role="tablist" aria-label="Conversion direction">
+            <button class="active" id="timestamp-tab" type="button" role="tab" aria-selected="true" aria-controls="timestamp-panel">Timestamp to Date</button>
+            <button id="date-tab" type="button" role="tab" aria-selected="false" aria-controls="date-panel">Date to Timestamp</button>
+          </div>
+
+          <section class="mode-panel" id="timestamp-panel" role="tabpanel" aria-labelledby="timestamp-tab">
+            <div class="field-heading">
+              <label for="timestamp-input">Timestamp</label>
+              <div class="inline-settings">
+                <label><span>Unit</span><select id="unit-select"><option value="auto">Auto</option><option value="s">Seconds</option><option value="ms">Milliseconds</option></select></label>
+                <label><span>Time zone</span><select id="zone-select"><option id="local-zone-option" value="Asia/Shanghai">Local · Asia/Shanghai</option><option value="UTC">UTC</option><option value="America/New_York">America/New_York</option><option value="Europe/London">Europe/London</option><option value="Asia/Tokyo">Asia/Tokyo</option></select></label>
+              </div>
+            </div>
+            <div class="timestamp-input-wrap"><input id="timestamp-input" inputmode="numeric" value="1704067200" aria-describedby="timestamp-help"><span aria-hidden="true">↵</span></div>
+            <div class="field-meta" id="timestamp-help"><span>Whole numbers · seconds, milliseconds or auto</span><button id="use-current" type="button">Use current timestamp <i>→</i></button></div>
+            <div class="detection"><span></span>Detected: seconds <small>High confidence</small></div>
+
+            <section class="results" aria-live="polite">
+              <div class="results-title"><div><span>Result</span><h2>One instant, clearly expressed.</h2></div><span class="result-id"># 1704067200</span></div>
+              <div class="primary-result">
+                <div class="result-meta"><span id="result-zone-label">Asia/Shanghai</span><small id="result-offset">UTC+08:00</small></div>
+                <strong id="result-primary">Jan 1, 2024, 8:00:00 AM</strong>
+                <button type="button" data-copy="result-primary" aria-label="Copy selected time zone result">Copy</button>
+              </div>
+              <div class="result-row"><span>UTC</span><code id="result-utc">2024-01-01 00:00:00 UTC</code><button type="button" data-copy="result-utc">Copy</button></div>
+              <div class="result-row"><span>ISO 8601</span><code id="result-iso">2024-01-01T00:00:00.000Z</code><button type="button" data-copy="result-iso">Copy</button></div>
+            </section>
+          </section>
+
+          <section class="mode-panel" id="date-panel" role="tabpanel" aria-labelledby="date-tab" hidden>
+            <div class="field-heading"><label>Date and time</label><span class="prototype-note">Visual-state preview</span></div>
+            <div class="date-grid"><label>Date<input type="date" value="2024-01-01"></label><label>Time<input type="time" value="00:00:00" step="1"></label><label>Zone<select><option>UTC</option><option>Asia/Shanghai</option></select></label></div>
+            <div class="reverse-result"><span>Unix timestamp</span><strong>1704067200</strong><button type="button">Copy result</button></div>
+          </section>
+        </div>
+      </article>
+
+      <aside class="current-card" aria-label="Current Unix time">
+        <div class="current-top"><div><span class="overline">Live reference</span><h2>Current Unix time</h2></div><span class="live"><i></i> Live</span></div>
+        <div class="current-main"><span>Seconds</span><strong id="clock-s">1784471263</strong><small>DEVICE CLOCK</small></div>
+        <div class="tick-rule" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="current-secondary"><span>Milliseconds</span><strong id="clock-ms">1784471263000</strong></div>
+        <div class="current-secondary"><span>Local time</span><strong id="clock-local">Jul 19 · 14:27:43</strong></div>
+        <p>Derived from this device. Conversion stays local.</p>
+        <div class="coordinate" id="coordinate" aria-hidden="true">LOCAL / TIME</div>
+      </aside>
+    </section>
+
+    <section class="shell reference" id="reference">
+      <div class="section-intro"><span class="section-number">02</span><div><p class="eyebrow">Quick reference</p><h2>Read the scale.</h2></div><p>Common timestamp lengths, organized like marks on a precise instrument.</p></div>
+      <div class="format-grid">
+        <article><span class="scale">10</span><div><small>SECONDS · s</small><code>1704067200</code><p>Unix tools and backend systems.</p></div></article>
+        <article><span class="scale">13</span><div><small>MILLISECONDS · ms</small><code>1704067200000</code><p>JavaScript and web APIs.</p></div></article>
+        <article><span class="scale">16+</span><div><small>HIGH PRECISION · µs / ns</small><code>1704067200000000</code><p>Databases, logs and observability.</p></div></article>
+      </div>
+    </section>
+
+    <section class="shell principle" id="about">
+      <span class="section-number">03</span>
+      <h2>Built around one principle:<br><em>time is exact, the interface should be too.</em></h2>
+      <div class="principle-points"><span>Integer-safe</span><span>Time zone aware</span><span>Private by design</span></div>
+    </section>
+  </main>
+
+  <footer class="shell"><span>UnixTick</span><small>unixtick.com · Meridian visual exploration · V1</small><a href="#top">Back to 00:00 ↑</a></footer>
+  <div class="toast" id="toast" role="status" hidden>Copied</div>
+  <script src="script.js"></script>
+</body>
+</html>

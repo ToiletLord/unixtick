@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="UnixTick converts Unix timestamps and dates across time zones locally in your browser.">
+  <link rel="canonical" href="https://unixtick.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UnixTick">
+  <meta property="og:title" content="Unix Timestamp Converter | UnixTick">
+  <meta property="og:description" content="Convert Unix timestamps and dates across time zones — fast, accurate and private.">
+  <meta property="og:url" content="https://unixtick.com/">
+  <title>Unix Timestamp Converter | UnixTick</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header class="site-header">
+      <div class="header-inner">
+        <button class="brand" type="button" data-scroll="top" aria-label="UnixTick home"><span class="brand-mark" aria-hidden="true">UT</span><span>UnixTick</span></button>
+        <nav aria-label="Page sections">
+          <button type="button" data-scroll="converter">Converter</button>
+          <button type="button" class="desktop-nav" data-scroll="current-time">Current time</button>
+          <button type="button" data-scroll="faq">FAQ</button>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <h1>Unix Timestamp Converter</h1>
+        <p class="hero-subtitle">Convert Unix timestamps and dates across time zones — instantly and accurately.</p>
+        <p class="trust-line"><span aria-hidden="true">●</span> Runs locally in your browser. Your values are never uploaded.</p>
+      </div>
+    </section>
+
+    <section class="tool-stage" aria-label="Timestamp tools">
+      <section class="converter-card" id="converter">
+        <div class="mode-tabs" role="tablist" aria-label="Conversion direction">
+          <button id="timestamp-tab" type="button" role="tab" aria-selected="true" aria-controls="timestamp-panel" tabindex="0" class="active">Timestamp to Date</button>
+          <button id="date-tab" type="button" role="tab" aria-selected="false" aria-controls="date-panel" tabindex="-1">Date to Timestamp</button>
+        </div>
+
+        <div class="share-notice" id="share-notice" role="status" hidden></div>
+
+        <div class="mode-panel" id="timestamp-panel" role="tabpanel" aria-labelledby="timestamp-tab">
+          <div class="field-group timestamp-field-group">
+            <div class="timestamp-heading-row">
+              <label for="timestamp-input">Timestamp</label>
+              <div class="composer-settings" aria-label="Timestamp interpretation settings">
+                <label class="composer-control unit-select-control" for="unit-select">
+                  <span>Unit</span>
+                  <select id="unit-select">
+                    <option value="auto">Auto</option>
+                    <option value="s">Seconds</option>
+                    <option value="ms">Milliseconds</option>
+                    <option value="us">Microseconds</option>
+                    <option value="ns">Nanoseconds</option>
+                  </select>
+                </label>
+                <div class="composer-control zone-picker" data-zone-picker="display-zone">
+                  <span>Time zone</span>
+                  <input id="display-zone" type="hidden">
+                  <button class="zone-trigger" id="display-zone-trigger" type="button" aria-label="Choose display time zone" aria-haspopup="listbox" aria-expanded="false" aria-controls="display-zone-options">
+                    <span id="display-zone-value"></span><i aria-hidden="true"></i>
+                  </button>
+                  <div class="zone-popover" id="display-zone-popover" hidden>
+                    <label class="sr-only" for="display-zone-search">Search time zones</label>
+                    <input class="zone-search" id="display-zone-search" type="search" role="combobox" autocomplete="off" placeholder="Search city or IANA zone" aria-controls="display-zone-options" aria-autocomplete="list" aria-expanded="true">
+                    <div class="zone-options" id="display-zone-options" role="listbox" aria-label="Time zones"></div>
+                    <p class="zone-empty" id="display-zone-empty" hidden>No time zones found</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="timestamp-composer">
+              <div class="input-with-action">
+                <input id="timestamp-input" inputmode="text" autocomplete="off" placeholder="e.g. 1704067200" aria-describedby="timestamp-help timestamp-feedback" aria-invalid="false">
+                <button class="clear-input" id="clear-timestamp" type="button" aria-label="Clear timestamp" hidden>×</button>
+              </div>
+            </div>
+            <div class="field-meta" id="timestamp-help"><span>Enter a Unix timestamp as a whole number.</span><button id="use-current-timestamp" type="button">Use current timestamp</button></div>
+          </div>
+
+          <div id="timestamp-feedback"></div>
+          <div class="results-section" id="timestamp-results"></div>
+        </div>
+
+        <div class="mode-panel" id="date-panel" role="tabpanel" aria-labelledby="date-tab" hidden>
+          <div class="date-fields">
+            <div class="field-group date-field"><label for="date-input">Date</label><input id="date-input" type="date" aria-describedby="date-feedback" aria-invalid="false"></div>
+            <div class="field-group time-field"><label for="time-input">Time</label><input id="time-input" type="time" step="1" aria-describedby="date-feedback" aria-invalid="false"></div>
+            <div class="field-group ms-field"><label for="ms-input">Milliseconds</label><input id="ms-input" type="number" min="0" max="999" aria-describedby="date-feedback" aria-invalid="false"></div>
+          </div>
+          <div class="field-group date-zone-field">
+            <span class="field-label" id="date-zone-label">Time zone</span>
+            <div class="zone-picker" data-zone-picker="date-zone">
+              <input id="date-zone" type="hidden">
+              <button class="zone-trigger zone-trigger-wide" id="date-zone-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="date-zone-options" aria-labelledby="date-zone-label date-zone-value" aria-describedby="date-feedback">
+                <span id="date-zone-value"></span><i aria-hidden="true"></i>
+              </button>
+              <div class="zone-popover" id="date-zone-popover" hidden>
+                <label class="sr-only" for="date-zone-search">Search time zones</label>
+                <input class="zone-search" id="date-zone-search" type="search" role="combobox" autocomplete="off" placeholder="Search city or IANA zone" aria-controls="date-zone-options" aria-autocomplete="list" aria-expanded="true">
+                <div class="zone-options" id="date-zone-options" role="listbox" aria-label="Time zones"></div>
+                <p class="zone-empty" id="date-zone-empty" hidden>No time zones found</p>
+              </div>
+            </div>
+            <div class="field-meta"><span>Input precision: milliseconds. µs and ns results are zero-padded.</span><button id="use-current-date" type="button">Use current date and time</button></div>
+          </div>
+          <div id="date-feedback"></div>
+          <div class="results-section" id="date-results"></div>
+        </div>
+
+        <div class="toast" id="toast" role="status" hidden></div>
+      </section>
+
+      <aside class="current-card" id="current-time">
+        <div class="current-heading"><div><span class="overline">Live reference</span><h2>Current Unix time</h2></div><button class="pause-button" id="pause-clock" type="button" aria-pressed="false"><span class="pause-glyph" aria-hidden="true"></span><span>Pause</span></button></div>
+        <div class="current-status" id="clock-status"><span></span>Live</div>
+        <div class="current-value"><div><span>Seconds</span><strong id="clock-s"></strong></div><button class="icon-button" type="button" data-copy-target="clock-s" aria-label="Copy seconds" title="Copy seconds"><i class="copy-glyph" aria-hidden="true"></i></button></div>
+        <div class="current-value secondary-current"><div><span>Milliseconds</span><strong id="clock-ms"></strong></div><button class="icon-button" type="button" data-copy-target="clock-ms" aria-label="Copy milliseconds" title="Copy milliseconds"><i class="copy-glyph" aria-hidden="true"></i></button></div>
+        <div class="current-value secondary-current"><div><span>Microseconds</span><strong id="clock-us"></strong></div><button class="icon-button" type="button" data-copy-target="clock-us" aria-label="Copy microseconds" title="Copy microseconds"><i class="copy-glyph" aria-hidden="true"></i></button></div>
+        <div class="current-value secondary-current"><div><span>Nanoseconds</span><strong id="clock-ns"></strong></div><button class="icon-button" type="button" data-copy-target="clock-ns" aria-label="Copy nanoseconds" title="Copy nanoseconds"><i class="copy-glyph" aria-hidden="true"></i></button></div>
+        <p class="clock-note">Based on your device clock. Microsecond and nanosecond values are derived from a millisecond-precision browser clock.</p>
+      </aside>
+    </section>
+
+    <section class="content-section">
+      <div class="section-heading"><span class="overline">Quick reference</span><h2>Common timestamp formats</h2><p>Choose the correct precision when the source system is known. Auto provides a practical first guess.</p></div>
+      <div class="format-grid">
+        <article><span class="format-badge">s</span><h3>Seconds</h3><code>1704067200</code><p>10 digits around the present day. Common in Unix tools and backend systems.</p></article>
+        <article><span class="format-badge">ms</span><h3>Milliseconds</h3><code>1704067200000</code><p>13 digits around the present day. Common in JavaScript and web APIs.</p></article>
+        <article><span class="format-badge">µs / ns</span><h3>High precision</h3><code>1704067200000000</code><p>Often found in databases, logs and observability pipelines.</p></article>
+      </div>
+    </section>
+
+    <section class="content-section two-column-content">
+      <div><span class="overline">How it works</span><h2>One instant, several representations</h2><p>A Unix timestamp counts from 1970-01-01 00:00:00 UTC. Time zones only change how that instant is displayed.</p></div>
+      <div class="principle-list">
+        <article><span>01</span><div><h3>Accurate integer handling</h3><p>Large values retain their original precision.</p></div></article>
+        <article><span>02</span><div><h3>Private by design</h3><p>Conversions happen locally in this HTML page.</p></div></article>
+        <article><span>03</span><div><h3>Time zone aware</h3><p>Compare UTC with supported IANA time zones.</p></div></article>
+      </div>
+    </section>
+
+    <section class="content-section faq-section" id="faq">
+      <div class="section-heading"><span class="overline">FAQ</span><h2>Timestamp questions, answered</h2></div>
+      <div class="faq-list">
+        <details open><summary>Is a Unix timestamp in seconds or milliseconds?</summary><p>It can be either. Ten-digit values are commonly seconds and thirteen-digit values are commonly milliseconds. Auto detects a likely unit and lets you override it.</p></details>
+        <details><summary>Does a Unix timestamp include a time zone?</summary><p>No. A Unix timestamp represents one instant in UTC. A time zone changes how it is displayed.</p></details>
+        <details><summary>Why can the same local time occur twice?</summary><p>When daylight saving time ends, the same wall-clock time can refer to two different instants.</p></details>
+        <details><summary>Does the browser provide true microsecond or nanosecond time?</summary><p>No. Current µs and ns values are deterministic extensions of the browser's millisecond clock. High-precision timestamp input is still preserved with BigInt.</p></details>
+        <details><summary>Can Unix timestamps be negative?</summary><p>Yes. Negative timestamps represent instants before 1970-01-01 00:00:00 UTC.</p></details>
+        <details><summary>Can Auto always identify the correct unit?</summary><p>No. Auto uses the number of digits as a practical guess. Choose the unit manually when the source system is known.</p></details>
+        <details><summary>Are my values uploaded?</summary><p>No. This static HTML prototype performs every conversion in your browser.</p></details>
+      </div>
+    </section>
+
+    <footer><div><strong>UnixTick</strong><p>Fast, accurate and private time conversion.</p></div><div class="footer-meta"><span>unixtick.com · Conversions stay local. A share link contains the state you choose to share.</span><button type="button" data-scroll="top">Back to top ↑</button></div></footer>
+    <div class="sr-only" id="live-region" aria-live="polite"></div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
