@@ -103,6 +103,10 @@ export const dateTimeAdapter: DateTimeAdapter = {
   },
 
   zonedToInstant(input, timeZone, disambiguation = "reject") {
+    if (input.year < 1 || input.year > 9999) {
+      return { ok: false, error: { code: "INVALID_DATE" } };
+    }
+
     let plain: Temporal.PlainDateTime;
     try {
       plain = Temporal.PlainDateTime.from(input, { overflow: "reject" });

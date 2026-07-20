@@ -26,6 +26,34 @@ describe("DateTime Adapter", () => {
     );
   });
 
+  test("accepts year 0001", () => {
+    const result = dateTimeAdapter.zonedToInstant(
+      { ...midnightUtc, year: 1 },
+      "UTC",
+    );
+    expect(result.ok).toBe(true);
+  });
+
+  test("accepts year 9999", () => {
+    const result = dateTimeAdapter.zonedToInstant(
+      { ...midnightUtc, year: 9999 },
+      "UTC",
+    );
+    expect(result.ok).toBe(true);
+  });
+
+  test("rejects year 0", () => {
+    expect(
+      dateTimeAdapter.zonedToInstant({ ...midnightUtc, year: 0 }, "UTC"),
+    ).toEqual({ ok: false, error: { code: "INVALID_DATE" } });
+  });
+
+  test("rejects year 10000", () => {
+    expect(
+      dateTimeAdapter.zonedToInstant({ ...midnightUtc, year: 10000 }, "UTC"),
+    ).toEqual({ ok: false, error: { code: "INVALID_DATE" } });
+  });
+
   test("converts Asia/Shanghai local time to the same instant", () => {
     const result = dateTimeAdapter.zonedToInstant(
       { ...midnightUtc, hour: 8 },
