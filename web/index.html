@@ -3,16 +3,254 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="A fast, accurate and privacy-friendly Unix timestamp converter." />
+    <meta
+      name="description"
+      content="UnixTick converts Unix timestamps and dates across time zones locally in your browser."
+    />
     <link rel="canonical" href="https://unixtick.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="UnixTick" />
+    <meta property="og:title" content="Unix Timestamp Converter | UnixTick" />
+    <meta
+      property="og:description"
+      content="Convert Unix timestamps and dates across time zones — fast, accurate and private."
+    />
+    <meta property="og:url" content="https://unixtick.com/" />
     <title>Unix Timestamp Converter | UnixTick</title>
   </head>
   <body>
+    <header class="site-header">
+      <div class="page-width header-inner">
+        <button class="brand" type="button" data-scroll="top" aria-label="UnixTick home">
+          UnixTick
+        </button>
+        <nav aria-label="Page sections">
+          <button type="button" data-scroll="converter">Converter</button>
+          <button type="button" data-scroll="faq">FAQ</button>
+        </nav>
+      </div>
+    </header>
+
     <main>
-      <h1>Unix Timestamp Converter</h1>
-      <p>UnixTick M1 Core is ready for local, precise timestamp conversion.</p>
-      <p id="core-status" role="status">Loading core…</p>
+      <section class="page-width hero" id="top">
+        <div>
+          <h1>Unix Timestamp Converter</h1>
+          <p>Convert Unix timestamps and dates across time zones.</p>
+          <div class="hero-current" id="current-time" aria-labelledby="current-time-title">
+            <span class="current-inline-label" id="current-time-title">Current timestamp</span>
+            <strong id="clock-s"></strong>
+            <button
+              class="copy-button"
+              type="button"
+              data-copy-target="clock-s"
+              aria-label="Copy current timestamp"
+              title="Copy current timestamp"
+            >
+              <i class="copy-glyph" aria-hidden="true"></i><span>Copy</span>
+            </button>
+            <time id="clock-datetime"></time>
+          </div>
+        </div>
+        <p class="trust-line"><span aria-hidden="true">●</span> Local and private</p>
+      </section>
+
+      <section class="page-width tool-shell" id="converter" aria-label="Timestamp converter">
+        <div class="legacy-notice" id="legacy-notice" role="status" hidden></div>
+
+        <div class="tool-grid">
+          <section
+            class="workspace timestamp-workspace"
+            id="timestamp-panel"
+            aria-labelledby="timestamp-title"
+          >
+            <header class="workspace-heading">
+              <div>
+                <span class="direction-label">Timestamp → Date</span>
+                <h2 id="timestamp-title">Convert a timestamp</h2>
+              </div>
+            </header>
+
+            <div class="field-group timestamp-field-group">
+              <div class="field-heading">
+                <label for="timestamp-input">Timestamp</label>
+                <span>— Auto-detects the unit · Shows UTC and your local time</span>
+              </div>
+              <div class="input-with-action timestamp-input-wrap">
+                <input
+                  id="timestamp-input"
+                  inputmode="text"
+                  autocomplete="off"
+                  placeholder="e.g. 1704067200"
+                  aria-describedby="timestamp-feedback"
+                  aria-invalid="false"
+                />
+                <button
+                  class="clear-input"
+                  id="clear-timestamp"
+                  type="button"
+                  aria-label="Clear timestamp"
+                  hidden
+                >
+                  ×
+                </button>
+              </div>
+              <div class="field-actions">
+                <button class="secondary-button compact-action" id="use-current-timestamp" type="button">
+                  Use current timestamp
+                </button>
+              </div>
+            </div>
+
+            <div id="timestamp-feedback"></div>
+            <div class="results-section" id="timestamp-results"></div>
+          </section>
+
+          <section
+            class="workspace date-workspace"
+            id="date-panel"
+            aria-labelledby="date-title"
+          >
+            <header class="workspace-heading">
+              <div>
+                <span class="direction-label">Date → Timestamp</span>
+                <h2 id="date-title">Convert a date and time</h2>
+              </div>
+            </header>
+
+            <div class="date-fields">
+              <div class="field-group">
+                <label for="date-input">Date</label>
+                <input
+                  id="date-input"
+                  type="date"
+                  aria-describedby="date-feedback"
+                  aria-invalid="false"
+                />
+              </div>
+              <div class="field-group">
+                <label for="time-input">Time</label>
+                <input
+                  id="time-input"
+                  type="time"
+                  step="1"
+                  aria-describedby="date-feedback"
+                  aria-invalid="false"
+                />
+              </div>
+              <div class="field-group date-zone-field">
+                <span class="field-label" id="date-zone-label">Time zone</span>
+                <div class="zone-picker" id="date-zone-picker">
+                  <input id="date-zone" type="hidden" />
+                  <button
+                    class="zone-trigger zone-trigger-wide"
+                    id="date-zone-trigger"
+                    type="button"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    aria-controls="date-zone-options"
+                    aria-labelledby="date-zone-label date-zone-value"
+                    aria-describedby="date-feedback"
+                  >
+                    <span id="date-zone-value"></span><i aria-hidden="true"></i>
+                  </button>
+                  <div class="zone-popover" id="date-zone-popover" hidden>
+                    <label class="sr-only" for="date-zone-search">Search time zones</label>
+                    <input
+                      class="zone-search"
+                      id="date-zone-search"
+                      type="search"
+                      role="combobox"
+                      autocomplete="off"
+                      placeholder="Search city or IANA zone"
+                      aria-controls="date-zone-options"
+                      aria-autocomplete="list"
+                      aria-expanded="true"
+                    />
+                    <div class="zone-options" id="date-zone-options" role="listbox" aria-label="Time zones"></div>
+                    <p class="zone-empty" id="date-zone-empty" hidden>No time zones found</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="field-actions">
+              <button class="secondary-button compact-action" id="use-current-date" type="button">
+                Use current date and time
+              </button>
+            </div>
+
+            <p class="fixed-precision">Milliseconds are fixed at 0 for date input.</p>
+            <div id="date-feedback"></div>
+            <div class="results-section" id="date-results"></div>
+          </section>
+        </div>
+
+        <div class="toast" id="toast" role="status" hidden></div>
+      </section>
+
+      <section class="page-width content-section" id="formats">
+        <div class="section-heading">
+          <span class="overline">Quick reference</span>
+          <h2>Common timestamp formats</h2>
+        </div>
+        <div class="format-list">
+          <article>
+            <div><strong>Seconds</strong><span>Unix systems and APIs</span></div>
+            <code>1704067200</code><span>10 digits</span>
+          </article>
+          <article>
+            <div><strong>Milliseconds</strong><span>JavaScript and web logs</span></div>
+            <code>1704067200000</code><span>13 digits</span>
+          </article>
+          <article>
+            <div><strong>Microseconds / nanoseconds</strong><span>Databases and observability</span></div>
+            <code>1704067200000000</code><span>16–19 digits</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="page-width content-section explainer-section">
+        <div>
+          <span class="overline">How it works</span>
+          <h2>One instant, several representations</h2>
+        </div>
+        <div class="explainer-copy">
+          <p>A Unix timestamp counts from 1970-01-01 00:00:00 UTC. A time zone changes only how that instant is displayed.</p>
+          <p>Large integers stay intact, and every conversion runs locally in this page.</p>
+        </div>
+      </section>
+
+      <section class="page-width content-section faq-section" id="faq">
+        <div class="section-heading">
+          <span class="overline">FAQ</span>
+          <h2>Timestamp questions</h2>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>Is a Unix timestamp in seconds or milliseconds?</summary>
+            <p>It can be either. UnixTick automatically detects seconds, milliseconds, microseconds or nanoseconds and shows its confidence.</p>
+          </details>
+          <details>
+            <summary>Does a Unix timestamp include a time zone?</summary>
+            <p>No. It represents one instant in UTC. A time zone changes the readable date.</p>
+          </details>
+          <details>
+            <summary>Can I convert microsecond or nanosecond timestamps?</summary>
+            <p>Yes. UnixTick preserves the full integer and displays the corresponding six- or nine-digit fractional precision.</p>
+          </details>
+          <details>
+            <summary>Are my values uploaded?</summary>
+            <p>No. Conversions run locally in your browser.</p>
+          </details>
+        </div>
+      </section>
     </main>
+
+    <footer class="page-width">
+      <strong>UnixTick</strong>
+      <span>Fast, accurate and private time conversion.</span>
+      <button type="button" data-scroll="top">Back to top ↑</button>
+    </footer>
+    <div class="sr-only" id="live-region" aria-live="polite"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
