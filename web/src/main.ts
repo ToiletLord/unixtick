@@ -274,7 +274,7 @@ function renderTimestamp(): void {
   appendResultRow(
     timestampResults,
     "result-local",
-    `Local · ${localTimeZone}`,
+    "Local",
     formatZoned(local.value, result.value.epochNanoseconds, result.value.unit),
     formatZoned(local.value, result.value.epochNanoseconds, result.value.unit),
     true,
@@ -507,7 +507,7 @@ function matchesZone(timeZone: string, query: string): boolean {
 }
 
 function zoneDisplayLabel(timeZone: string): string {
-  return timeZone === localTimeZone ? `Local · ${timeZone}` : timeZone;
+  return timeZone === localTimeZone ? "Local" : timeZone;
 }
 
 function refreshZoneTrigger(): void {
