@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <meta charset="UTF-8" />
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-R18GZTD5ZL"></script>
     <script>
@@ -10,22 +11,36 @@
 
       gtag('config', 'G-R18GZTD5ZL');
     </script>
-    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2457d6" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-48x48.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     <meta
       name="description"
-      content="UnixTick converts Unix timestamps and dates across time zones locally in your browser."
+      content="Use this Unix timestamp converter to turn epoch seconds, milliseconds, microseconds or nanoseconds into UTC and local dates, or convert dates back to Unix time."
     />
     <link rel="canonical" href="https://unixtick.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="UnixTick" />
-    <meta property="og:title" content="Unix Timestamp Converter | UnixTick" />
+    <meta property="og:title" content="Unix Timestamp Converter – Epoch to Date | UnixTick" />
     <meta
       property="og:description"
-      content="Convert Unix timestamps and dates across time zones — fast, accurate and private."
+      content="Convert Unix timestamps and epoch time to readable UTC or local dates, and convert dates back to Unix time."
     />
     <meta property="og:url" content="https://unixtick.com/" />
-    <title>Unix Timestamp Converter | UnixTick</title>
+    <meta property="og:image" content="https://unixtick.com/og/unixtick-unix-timestamp-converter.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="UnixTick Unix timestamp converter" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Unix Timestamp Converter – Epoch to Date | UnixTick" />
+    <meta
+      name="twitter:description"
+      content="Convert Unix timestamps and epoch time to readable dates, or convert dates back to Unix time."
+    />
+    <meta name="twitter:image" content="https://unixtick.com/og/unixtick-unix-timestamp-converter.png" />
+    <title>Unix Timestamp Converter – Epoch to Date | UnixTick</title>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -34,11 +49,18 @@
             "@type": "WebApplication",
             "name": "UnixTick",
             "url": "https://unixtick.com/",
-            "description": "A fast, accurate and privacy-friendly Unix timestamp converter that runs locally in your browser.",
+            "description": "A browser-based Unix timestamp and epoch time converter for seconds, milliseconds, microseconds, nanoseconds, UTC, local dates and IANA time zones.",
             "applicationCategory": "DeveloperApplication",
             "operatingSystem": "Any",
             "browserRequirements": "Requires a modern web browser with JavaScript enabled",
             "isAccessibleForFree": true,
+            "featureList": [
+              "Unix timestamp to date conversion",
+              "Date to Unix timestamp conversion",
+              "Seconds, milliseconds, microseconds and nanoseconds",
+              "UTC, local time and IANA time zones",
+              "Local browser processing"
+            ],
             "offers": {
               "@type": "Offer",
               "price": "0",
@@ -89,12 +111,12 @@
   <body>
     <header class="site-header">
       <div class="page-width header-inner">
-        <button class="brand" type="button" data-scroll="top" aria-label="UnixTick home">
-          UnixTick
-        </button>
+        <a class="brand" href="#top" aria-label="UnixTick home">UnixTick</a>
         <nav aria-label="Page sections">
-          <button type="button" data-scroll="converter">Converter</button>
-          <button type="button" data-scroll="faq">FAQ</button>
+          <a href="#converter">Converter</a>
+          <a href="#guide">Guide</a>
+          <a href="#code-examples">Code</a>
+          <a href="#faq">FAQ</a>
         </nav>
       </div>
     </header>
@@ -103,7 +125,10 @@
       <section class="page-width hero" id="top">
         <div>
           <h1>Unix Timestamp Converter</h1>
-          <p>Convert Unix timestamps and dates across time zones.</p>
+          <p>
+            Convert a Unix timestamp to a readable date—or a date back to Unix time—across UTC,
+            local time and IANA time zones, privately in your browser.
+          </p>
           <div class="hero-current" id="current-time" aria-labelledby="current-time-title">
             <span class="current-inline-label" id="current-time-title">Current timestamp</span>
             <strong id="clock-s"></strong>
@@ -134,7 +159,7 @@
             <header class="workspace-heading">
               <div>
                 <span class="direction-label">Timestamp → Date</span>
-                <h2 id="timestamp-title">Convert a timestamp</h2>
+                <h2 id="timestamp-title">Convert a Unix Timestamp to Date</h2>
               </div>
             </header>
 
@@ -181,7 +206,7 @@
             <header class="workspace-heading">
               <div>
                 <span class="direction-label">Date → Timestamp</span>
-                <h2 id="date-title">Convert a date and time</h2>
+                <h2 id="date-title">Convert a Date to Unix Timestamp</h2>
               </div>
             </header>
 
@@ -255,42 +280,275 @@
         <div class="toast" id="toast" role="status" hidden></div>
       </section>
 
+      <section class="page-width content-section guide-section" id="guide">
+        <div class="section-heading">
+          <span class="overline">Unix time explained</span>
+          <h2>What Is a Unix Timestamp?</h2>
+        </div>
+        <div class="prose-columns">
+          <div>
+            <p>
+              A Unix timestamp is a numeric representation of one moment in time. It usually
+              counts the number of seconds that have elapsed since 1970-01-01 00:00:00 UTC, a
+              reference point known as the Unix epoch. The value <code>0</code> identifies that
+              starting instant, while positive values represent later moments and negative values
+              can represent dates before 1970.
+            </p>
+            <p>
+              Unix timestamps are also described as Unix time, epoch time or POSIX time, and the
+              single word “unixtime” is sometimes used informally. These names usually refer to the
+              same underlying idea: storing an instant as a number instead of a formatted calendar
+              date. This makes values compact, sortable and easy to exchange between systems.
+            </p>
+          </div>
+          <div>
+            <p>
+              For example, <code>1704067200</code> represents 2024-01-01 00:00:00 UTC. Because the
+              number identifies an instant rather than a location, it can appear as different clock
+              times in New York, London, Shanghai or Tokyo. The instant remains unchanged; only the
+              human-readable representation changes.
+            </p>
+            <p>
+              UnixTick provides both directions of conversion on this page. Paste an epoch value
+              to read it as UTC, local time and ISO 8601, or enter a date, time and IANA time zone to
+              calculate Unix seconds and milliseconds. The converter preserves large integers and
+              performs the calculation locally in your browser.
+            </p>
+          </div>
+        </div>
+        <nav class="section-index" aria-label="Unix timestamp guide sections">
+          <a href="#formats">Timestamp units</a>
+          <a href="#how-to">Conversion steps</a>
+          <a href="#time-zones">UTC and time zones</a>
+          <a href="#code-examples">Programming examples</a>
+          <a href="#use-cases">Use cases</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+      </section>
+
       <section class="page-width content-section" id="formats">
         <div class="section-heading">
           <span class="overline">Quick reference</span>
-          <h2>Common timestamp formats</h2>
+          <h2>Unix Timestamp Formats and Units</h2>
+          <p class="section-intro">
+            Traditional Unix time is measured in seconds, but modern applications often store
+            additional precision. Digit length is a useful clue rather than an absolute rule:
+            negative values, historical dates and dates far in the future can have different lengths.
+          </p>
         </div>
         <div class="format-list">
           <article>
-            <div><strong>Seconds</strong><span>Unix systems and APIs</span></div>
-            <code>1704067200</code><span>10 digits</span>
+            <div><strong>Seconds</strong><span>Unix systems, APIs and command-line tools</span></div>
+            <code>1704067200</code><span>commonly 10 digits</span>
           </article>
           <article>
-            <div><strong>Milliseconds</strong><span>JavaScript and web logs</span></div>
-            <code>1704067200000</code><span>13 digits</span>
+            <div><strong>Milliseconds</strong><span>JavaScript, browser APIs and web logs</span></div>
+            <code>1704067200000</code><span>commonly 13 digits</span>
           </article>
           <article>
-            <div><strong>Microseconds / nanoseconds</strong><span>Databases and observability</span></div>
-            <code>1704067200000000</code><span>16–19 digits</span>
+            <div><strong>Microseconds</strong><span>Databases and distributed tracing</span></div>
+            <code>1704067200000000</code><span>commonly 16 digits</span>
+          </article>
+          <article>
+            <div><strong>Nanoseconds</strong><span>Observability and high-resolution events</span></div>
+            <code>1704067200000000000</code><span>commonly 19 digits</span>
+          </article>
+        </div>
+        <p class="content-note">
+          Each example above represents the same instant. Adding three decimal places changes the
+          unit from seconds to milliseconds without changing the intended date. Interpreting a value
+          with the wrong unit can instead produce an invalid or unexpectedly distant result, which is
+          why UnixTick always displays the detected unit.
+        </p>
+      </section>
+
+      <section class="page-width content-section" id="how-to">
+        <div class="section-heading">
+          <span class="overline">Conversion guide</span>
+          <h2>How to Convert Unix Time and Dates</h2>
+        </div>
+        <div class="instruction-grid">
+          <article>
+            <span class="step-number">01</span>
+            <h3>Convert a Unix timestamp to a date</h3>
+            <p>
+              Paste a numeric epoch value into the timestamp field. UnixTick checks its magnitude and
+              interprets common values as seconds, milliseconds, microseconds or nanoseconds. Results
+              update automatically and include UTC, your browser’s local time, an ISO 8601 value and
+              the exact normalized input. Copy buttons let you reuse a result without reformatting it.
+            </p>
+            <p>
+              Automatic unit detection is useful when a value comes from an API response, database
+              row, application log or analytics export and the source does not clearly document its
+              precision. The detected unit and confidence remain visible so you can verify the
+              interpretation before relying on the converted date.
+            </p>
+          </article>
+          <article>
+            <span class="step-number">02</span>
+            <h3>Convert a date to a Unix timestamp</h3>
+            <p>
+              Choose a calendar date, enter a time with seconds and select an IANA time zone. UnixTick
+              converts that local date and time into Unix seconds and milliseconds. Selecting the
+              correct zone matters because the same wall-clock time can describe different instants
+              in different locations.
+            </p>
+            <p>
+              The converter also checks daylight-saving transitions. If a local time is skipped or
+              occurs twice, UnixTick explains the problem or asks you to select the intended offset
+              instead of silently returning an ambiguous value. Milliseconds are fixed at zero for
+              date input so the generated result is predictable.
+            </p>
           </article>
         </div>
       </section>
 
-      <section class="page-width content-section explainer-section">
+      <section class="page-width content-section time-zone-section" id="time-zones">
         <div>
-          <span class="overline">How it works</span>
-          <h2>One instant, several representations</h2>
+          <span class="overline">One instant, several views</span>
+          <h2>Unix Timestamp, UTC and Time Zones</h2>
+          <p>
+            A Unix timestamp does not contain a time zone. It identifies one instant relative to UTC.
+            A time zone changes only how that instant is displayed as a calendar date and clock time.
+            UTC output is useful for APIs, databases and communication between systems, while local
+            output is easier for a person to read.
+          </p>
+          <p>
+            An IANA zone such as <code>America/New_York</code> or <code>Europe/Paris</code> applies
+            historical and daylight-saving rules that a fixed offset cannot fully represent. ISO 8601
+            values ending in <code>Z</code> represent UTC. Values ending in an offset such as
+            <code>+08:00</code> or <code>-05:00</code> show the difference from UTC used for that
+            displayed date and time.
+          </p>
         </div>
-        <div class="explainer-copy">
-          <p>A Unix timestamp counts from 1970-01-01 00:00:00 UTC. A time zone changes only how that instant is displayed.</p>
-          <p>Large integers stay intact, and every conversion runs locally in this page.</p>
+        <figure class="conversion-figure">
+          <img
+            src="/unix-timestamp-flow.svg"
+            width="720"
+            height="360"
+            loading="lazy"
+            alt="Diagram showing a Unix timestamp converted into UTC, local time and ISO 8601"
+          />
+          <figcaption>One epoch value can be formatted for several human-readable contexts.</figcaption>
+        </figure>
+      </section>
+
+      <section class="page-width content-section code-section" id="code-examples">
+        <div class="section-heading">
+          <span class="overline">Developer reference</span>
+          <h2>Convert Unix Timestamps in Programming Languages</h2>
+          <p class="section-intro">
+            The examples below convert <code>1704067200</code> into 2024-01-01 00:00:00 UTC and
+            convert the same UTC date back into Unix seconds. Always make the unit and time zone
+            explicit: JavaScript commonly uses milliseconds, while many server-side APIs use seconds.
+          </p>
+        </div>
+        <div class="code-grid">
+          <article class="code-example">
+            <h3>JavaScript</h3>
+            <p>Multiply Unix seconds by 1,000 for <code>Date</code>; divide milliseconds by 1,000 for seconds.</p>
+            <pre><code>const timestamp = 1704067200;
+const date = new Date(timestamp * 1000);
+console.log(date.toISOString());
+
+const unixSeconds = Math.floor(
+  new Date("2024-01-01T00:00:00Z").getTime() / 1000
+);</code></pre>
+          </article>
+          <article class="code-example">
+            <h3>Python</h3>
+            <p>Pass an explicit UTC zone so the result does not depend on the server’s local configuration.</p>
+            <pre><code>from datetime import datetime, timezone
+
+date = datetime.fromtimestamp(1704067200, tz=timezone.utc)
+print(date.isoformat())
+
+value = datetime(2024, 1, 1, tzinfo=timezone.utc)
+unix_seconds = int(value.timestamp())</code></pre>
+          </article>
+          <article class="code-example">
+            <h3>Java</h3>
+            <p>The modern <code>java.time</code> API represents the UTC instant directly and avoids legacy formatters.</p>
+            <pre><code>import java.time.Instant;
+
+Instant instant = Instant.ofEpochSecond(1704067200L);
+System.out.println(instant);
+
+long unixSeconds = Instant
+    .parse("2024-01-01T00:00:00Z")
+    .getEpochSecond();</code></pre>
+          </article>
+          <article class="code-example">
+            <h3>PHP</h3>
+            <p>A leading <code>@</code> creates the date from epoch seconds before applying a display zone.</p>
+            <pre><code>&lt;?php
+$date = (new DateTimeImmutable("@1704067200"))
+    -&gt;setTimezone(new DateTimeZone("UTC"));
+
+$value = new DateTimeImmutable(
+    "2024-01-01 00:00:00",
+    new DateTimeZone("UTC")
+);
+echo $value-&gt;getTimestamp();</code></pre>
+          </article>
+          <article class="code-example">
+            <h3>Go</h3>
+            <p>Use <code>time.Unix</code> for seconds and nanoseconds, then choose UTC before formatting.</p>
+            <pre><code>timestamp := int64(1704067200)
+date := time.Unix(timestamp, 0).UTC()
+fmt.Println(date.Format(time.RFC3339))
+
+parsed, _ := time.Parse(
+    time.RFC3339,
+    "2024-01-01T00:00:00Z",
+)
+fmt.Println(parsed.Unix())</code></pre>
+          </article>
+          <article class="code-example">
+            <h3>PostgreSQL</h3>
+            <p>PostgreSQL can convert epoch seconds and time-zone-aware values without application code.</p>
+            <pre><code>-- Unix seconds to UTC timestamp
+SELECT to_timestamp(1704067200) AT TIME ZONE 'UTC';
+
+-- UTC timestamp to Unix seconds
+SELECT EXTRACT(
+  EPOCH FROM TIMESTAMPTZ '2024-01-01 00:00:00+00'
+)::bigint;</code></pre>
+          </article>
+        </div>
+      </section>
+
+      <section class="page-width content-section use-case-section" id="use-cases">
+        <div class="section-heading">
+          <span class="overline">Practical uses</span>
+          <h2>Where Unix Timestamps Are Used</h2>
+        </div>
+        <div class="use-case-grid">
+          <article><h3>APIs and webhooks</h3><p>Check when an event occurred, when a token expires or whether two services recorded the same instant.</p></article>
+          <article><h3>Logs and observability</h3><p>Translate machine-oriented values from server logs, traces and analytics exports into readable dates.</p></article>
+          <article><h3>Databases</h3><p>Review stored epoch values, compare records and convert between database timestamps and application formats.</p></article>
+          <article><h3>Scheduling</h3><p>Create a precise value for a job, notification or cache expiry while accounting for the intended time zone.</p></article>
+        </div>
+        <div class="standards-note">
+          <p>
+            Unix time is widely used because numeric values are compact and easy to compare, but a
+            complete integration must still document its unit and display zone. For formal references,
+            see the Open Group specification for
+            <a href="https://pubs.opengroup.org/onlinepubs/9799919799/functions/time.html">POSIX time()</a>
+            and <a href="https://www.rfc-editor.org/rfc/rfc3339">RFC 3339 date and time formats</a>.
+          </p>
+          <p>
+            UnixTick does not upload values to a conversion API. Timestamp parsing, time-zone lookup
+            and date generation run locally in this page, which is useful when working with internal
+            logs or identifiers that should not be sent to another conversion service.
+          </p>
         </div>
       </section>
 
       <section class="page-width content-section faq-section" id="faq">
         <div class="section-heading">
           <span class="overline">FAQ</span>
-          <h2>Timestamp questions</h2>
+          <h2>Unix Timestamp FAQ</h2>
         </div>
         <div class="faq-list">
           <details open>
@@ -298,8 +556,24 @@
             <p>It can be either. UnixTick automatically detects seconds, milliseconds, microseconds or nanoseconds and shows its confidence.</p>
           </details>
           <details>
+            <summary>Is Unix time the same as epoch time?</summary>
+            <p>In everyday developer usage, yes. Unix time, epoch time and POSIX time usually describe elapsed seconds from the Unix epoch at 1970-01-01 00:00:00 UTC. A particular system may store extra precision in milliseconds, microseconds or nanoseconds.</p>
+          </details>
+          <details>
             <summary>Does a Unix timestamp include a time zone?</summary>
             <p>No. It represents one instant in UTC. A time zone changes the readable date.</p>
+          </details>
+          <details>
+            <summary>How do I convert milliseconds to a date?</summary>
+            <p>Enter the millisecond value directly. UnixTick recognizes common 13-digit values and preserves the three fractional digits. In JavaScript, a millisecond timestamp can be passed directly to <code>new Date(value)</code>.</p>
+          </details>
+          <details>
+            <summary>Can Unix timestamps represent dates before 1970?</summary>
+            <p>Yes. Many modern systems use negative values for instants before the Unix epoch, although the supported range depends on the programming language, database and operating system.</p>
+          </details>
+          <details>
+            <summary>What is the Year 2038 problem?</summary>
+            <p>A signed 32-bit seconds value reaches its maximum on 2038-01-19. Systems that still store Unix seconds in that format can overflow. Modern 64-bit representations provide a much larger range.</p>
           </details>
           <details>
             <summary>Can I convert microsecond or nanosecond timestamps?</summary>

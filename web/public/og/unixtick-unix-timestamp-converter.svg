@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">UnixTick Unix Timestamp Converter</title>
+  <desc id="desc">Social preview for a private Unix timestamp and epoch converter.</desc>
+  <rect width="1200" height="630" fill="#f7f7f5"/>
+  <circle cx="1060" cy="-30" r="310" fill="#e8eeff"/>
+  <circle cx="1120" cy="670" r="270" fill="#edf7f3"/>
+  <text x="80" y="102" fill="#181a1f" font-family="system-ui, sans-serif" font-size="32" font-weight="760">UnixTick</text>
+  <text x="80" y="220" fill="#181a1f" font-family="system-ui, sans-serif" font-size="68" font-weight="780" letter-spacing="-3">Unix Timestamp</text>
+  <text x="80" y="292" fill="#181a1f" font-family="system-ui, sans-serif" font-size="68" font-weight="780" letter-spacing="-3">Converter</text>
+  <text x="80" y="354" fill="#575d68" font-family="system-ui, sans-serif" font-size="28">Epoch to date · Date to Unix time</text>
+  <rect x="80" y="398" width="560" height="106" rx="18" fill="#181a1f"/>
+  <text x="112" y="436" fill="#9eabc0" font-family="ui-monospace, monospace" font-size="18">CURRENT UNIX TIME</text>
+  <text x="112" y="480" fill="#fff" font-family="ui-monospace, monospace" font-size="38" font-weight="700">1704067200</text>
+  <g transform="translate(815 180)">
+    <rect width="238" height="238" rx="52" fill="#2457d6"/>
+    <path d="M62 67 113 119 62 171" fill="none" stroke="#fff" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M133 171h50" fill="none" stroke="#fff" stroke-width="25" stroke-linecap="round"/>
+  </g>
+  <text x="80" y="565" fill="#24705a" font-family="system-ui, sans-serif" font-size="23" font-weight="700">UTC and time zones · processed locally in your browser</text>
+</svg>

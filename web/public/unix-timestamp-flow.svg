@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="title desc">
+  <title id="title">Unix timestamp conversion flow</title>
+  <desc id="desc">A Unix timestamp identifies one instant that can be displayed as UTC, ISO 8601 or local time.</desc>
+  <rect width="720" height="360" rx="24" fill="#f7f7f5"/>
+  <rect x="54" y="115" width="210" height="130" rx="18" fill="#181a1f"/>
+  <text x="159" y="157" fill="#aeb8ca" font-family="ui-monospace, monospace" font-size="14" text-anchor="middle">UNIX TIMESTAMP</text>
+  <text x="159" y="198" fill="#fff" font-family="ui-monospace, monospace" font-size="23" font-weight="700" text-anchor="middle">1704067200</text>
+  <text x="159" y="223" fill="#aeb8ca" font-family="system-ui, sans-serif" font-size="13" text-anchor="middle">one instant</text>
+  <path d="M282 180h64" fill="none" stroke="#2457d6" stroke-width="5" stroke-linecap="round"/>
+  <path d="m337 168 15 12-15 12" fill="none" stroke="#2457d6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-family="system-ui, sans-serif">
+    <rect x="376" y="52" width="290" height="72" rx="14" fill="#fff" stroke="#c9cdc5"/>
+    <circle cx="408" cy="88" r="7" fill="#2457d6"/>
+    <text x="430" y="83" fill="#575d68" font-size="12" font-weight="700">UTC</text>
+    <text x="430" y="104" fill="#181a1f" font-size="15">2024-01-01 00:00:00</text>
+    <rect x="376" y="144" width="290" height="72" rx="14" fill="#fff" stroke="#c9cdc5"/>
+    <circle cx="408" cy="180" r="7" fill="#f39a32"/>
+    <text x="430" y="175" fill="#575d68" font-size="12" font-weight="700">ISO 8601</text>
+    <text x="430" y="196" fill="#181a1f" font-size="15">2024-01-01T00:00:00Z</text>
+    <rect x="376" y="236" width="290" height="72" rx="14" fill="#fff" stroke="#c9cdc5"/>
+    <circle cx="408" cy="272" r="7" fill="#24705a"/>
+    <text x="430" y="267" fill="#575d68" font-size="12" font-weight="700">LOCAL TIME</text>
+    <text x="430" y="288" fill="#181a1f" font-size="15">displayed in your time zone</text>
+  </g>
+</svg>
